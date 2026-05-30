@@ -1,0 +1,366 @@
+/* Global page styles - Mobile First */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --primary: #1a73e8;
+  --primary-dark: #1558b0;
+  --text: #17212b;
+  --muted: #556679;
+  --border: #d8e1ea;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Mobile-first header */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 1rem 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  width: 100%;
+}
+
+header + section,
+header + h2,
+section,
+article,
+form,
+figure,
+footer {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 1rem;
+}
+
+section h2,
+article h1,
+article h2 {
+  margin-top: 0;
+   font-size: 1.25rem;
+}
+
+/* Responsive images - Mobile First */
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Ensure images don't overflow on mobile */
+figure img,
+article img,
+section img {
+  width: 100%;
+  height: auto;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Tablet optimization (600px+) */
+@media (min-width: 600px) {
+  img {
+    margin: 1.25rem 0;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  color: var(--primary-dark);
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+ul, ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(24, 39, 75, 0.04);
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+article h1 {
+  margin-top: 0;
+}
+
+/* Mobile-first form styling */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fbff;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Touch-friendly buttons */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.875rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.btn-loading {
+  background: #f59e0b;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+button.btn-success {
+  background: #10b981;
+}
+
+button.btn-error {
+  background: #ef4444;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+}
+
+.form-status.error {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.form-status.success {
+  color: #065f46;
+  background-color: #dcfce7;
+}
+
+/* Mobile-first back-to-top */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.back-to-top:active {
+  transform: scale(0.95);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 1rem 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Tablet screens (min-width: 600px) */
+@media (min-width: 600px) {
+  header {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  header + section,
+  header + h2,
+  section,
+  article,
+  form,
+  figure,
+  footer {
+    padding: 1.25rem;
+  }
+
+  button {
+    width: auto;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .back-to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Desktop screens (min-width: 900px) */
+@media (min-width: 900px) {
+  header {
+    padding: 2rem 1.5rem;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  header + section,
+  header + h2,
+  section,
+  article,
+  form,
+  figure,
+  footer {
+    padding: 2rem;
+  }
+
+  img {
+    max-width: 600px;
+    margin: 1.5rem auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  article {
+    box-shadow: 0 8px 20px rgba(24, 39, 75, 0.06);
+  }
+
+  button:hover,
+  button:focus {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  button.btn-success:hover,
+  button.btn-success:focus,
+  button.btn-error:hover,
+  button.btn-error:focus,
+  button.btn-loading:hover,
+  button.btn-loading:focus {
+    filter: brightness(0.9);
+  }
+}
+
+/* Large desktop (min-width: 1200px) */
+@media (min-width: 1200px) {
+  body {
+    padding: 0 1rem;
+  }
+}
